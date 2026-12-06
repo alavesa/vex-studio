@@ -1,0 +1,35 @@
+{
+  "name": "vex-studio",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scratch-like visual programming environment for Minecraft Java Edition plugins",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.app.json --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.app.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/prismjs": "^1.26.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@blockly/plugin-workspace-search": "^13.5.0",
+    "blockly": "^13.5.0",
+    "idb-keyval": "^6.3.0",
+    "prettier": "^3.10.2",
+    "prismjs": "^1.30.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zustand": "^5.1.0"
+  }
+}
