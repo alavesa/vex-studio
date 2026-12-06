@@ -13,7 +13,7 @@ function trackMenu(ctx: { gen: { meta: { menus: Set<string> } } }, e: ReturnType
 export const guiSpecs: BlockSpec[] = [
   {
     type: 'vex_menu_name', kind: 'reporter', category: C, label: 'menu name',
-    definition: def('reporter', C, 'menu %1', [{ type: 'field_input', name: 'MENU', text: 'Main' }], { output: 'String', tooltip: 'Name of a menu designed in the GUI designer (Phase 4)' }),
+    definition: def('reporter', C, 'menu %1', [{ type: 'field_vex_menu', name: 'MENU', text: 'Main' }], { output: 'String', tooltip: 'A menu designed in the Menus tab (or type any name)' }),
     toAst: (ctx) => lit(ctx.field('MENU', 'Main')),
     examples: [ex('menu', sh.menu('Shop'), ['"Shop"'])],
   },

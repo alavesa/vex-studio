@@ -129,6 +129,8 @@ export interface ImageElement extends ElementBase {
   /** 'slots' = pixel art in slots; 'background' = custom font glyph in the title (resource pack). */
   mode: 'slots' | 'background';
   behavior: SlotBehavior;
+  /** Pre-quantized pixel art (row-major, w*h materials, null = transparent). Computed by the designer. */
+  cells?: (string | null)[];
 }
 
 export interface GroupElement extends ElementBase {
