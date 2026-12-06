@@ -84,6 +84,8 @@ export interface DeployRecord {
   delta: boolean;
   /** Hashes of every file in the full project at that version (for later deltas). */
   fileHashes: Record<string, string>;
+  /** Block id → content fingerprint at that version (for the "blocks added/changed/removed" summary). */
+  blockHashes?: Record<string, string>;
 }
 
 export interface DeploySettings {
