@@ -1,0 +1,18 @@
+# Default descriptor of the bare loader. Vex Studio replaces this file on export with the
+# user's plugin name, version, commands and permissions.
+name: VexLoader
+version: '${version}'
+main: dev.vexstudio.loader.VexLoaderPlugin
+api-version: '1.21'
+description: Runs Vex Studio projects (GraalJS scripts + menus) and applies updates with /vex apply.
+authors: [Vex Studio]
+folia-supported: false
+commands:
+  vex:
+    description: Vex loader administration (apply, status, diff, rollback, reload, pack, confirm)
+    usage: /vex <apply|status|diff|rollback|reload|pack|confirm|chunk> ...
+    permission: vex.admin
+permissions:
+  vex.admin:
+    description: Administer the Vex loader
+    default: op

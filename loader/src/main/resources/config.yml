@@ -1,0 +1,47 @@
+# Vex loader configuration. Full reference: docs/CONFIG.md in the Vex Studio repository.
+
+# --- /vex apply safety ---------------------------------------------------------------------
+# Require the sha256:<hash> suffix on URL applies. The editor prints it with every command; a
+# swapped file at the same URL is then rejected.
+require-hash: true
+# Show the dry-run summary and wait for /vex confirm before applying.
+require-confirm: false
+# Ed25519 public key (base64) from the editor's Deploy panel. When set, only bundles signed with
+# the matching private key are accepted. Leave empty to accept unsigned bundles.
+signing-public-key: ""
+# Hosts bundles may be downloaded from (exact or subdomain match). "*" allows everything (not recommended).
+allowed-hosts:
+  - github.com
+  - objects.githubusercontent.com
+  - gist.githubusercontent.com
+  - raw.githubusercontent.com
+# Allow URLs that resolve to private / loopback / link-local addresses (e.g. a relay on your LAN).
+allow-private-hosts: false
+# Allow plain http:// (https is always allowed).
+allow-http: false
+# Let command blocks run /vex. Off by default; console and operators always can.
+command-blocks: false
+max-bundle-size-mb: 20
+max-unpacked-size-mb: 64
+download-timeout-seconds: 30
+# How many backups/<version> folders to keep for /vex rollback.
+keep-backups: 5
+# Minimum seconds between apply/diff fetches per sender.
+rate-limit-seconds: 10
+confirm-timeout-seconds: 60
+
+# --- Resource pack delivery ------------------------------------------------------------------
+pack:
+  # External URL of the pack (e.g. a GitHub release asset). Overrides the built-in server.
+  url: ""
+  # Ask players to accept the pack (true = they are disconnected if they decline).
+  required: false
+  prompt: "This server uses a custom resource pack"
+  # Built-in HTTP server. Players download straight from this port, so it must be reachable from
+  # the internet: servers behind a firewall / shared hosts without open ports must use pack.url.
+  server:
+    enabled: false
+    bind: 0.0.0.0
+    port: 8765
+    # URL players should use, e.g. http://play.example.com:8765 (leave empty to guess from bind/port).
+    public-url: ""
