@@ -3,6 +3,7 @@ import { editorApi } from './editorApi';
 import { downloadText, pickFile } from './download';
 import { createProject, normalizeProject, pluginSafeName, type Project } from '../model/project';
 import { exampleProject } from '../model/examples';
+import { projectToYaml, yamlToProject, ProjectYamlError, formatProblems, importPluginYml } from '../yaml';
 
 export function Toolbar() {
   const project = useProjectStore((s) => s.project);
@@ -23,20 +24,34 @@ export function Toolbar() {
     pushToast('success', 'Downloaded the generated script.');
   };
 
-  const exportProject = () => {
-    downloadText(`${pluginSafeName(project.meta.name)}.vex.json`, JSON.stringify(project, null, 2), 'application/json');
+  const exportProject = (format: 'yaml' | 'json' = 'yaml') => {
+    if (format === 'json') downloadText(`${pluginSafeName(project.meta.name)}.vex.json`, JSON.stringify(project, null, 2), 'application/json');
+    else downloadText(`${pluginSafeName(project.meta.name)}.project.yml`, projectToYaml(project), 'text/yaml');
   };
 
   const importProject = async () => {
-    const file = await pickFile('.json,application/json');
+    const file = await pickFile('.yml,.yaml,.json,text/yaml,application/json');
+    if (!file) return;
+    await openProjectFile(file);
+  };
+
+  const importPluginYmlFile = async () => {
+    const file = await pickFile('.yml,.yaml,text/yaml');
     if (!file) return;
     try {
-      const parsed = JSON.parse(await file.text()) as Project;
-      if (parsed.schemaVersion !== 1 || !parsed.workspace || !parsed.meta) throw new Error('Not a Vex Studio project file');
-      replaceProject({ ...normalizeProject(parsed), updatedAt: new Date().toISOString() });
-      pushToast('success', `Opened "${parsed.meta.name}".`);
+      const r = importPluginYml(await file.text());
+      useProjectStore.getState().updateProject((p) => ({
+        ...p,
+        meta: {
+          ...p.meta,
+          ...r.meta,
+          commands: [...p.meta.commands.filter((c) => !r.commands.some((n) => n.name === c.name)), ...r.commands],
+          permissions: [...p.meta.permissions.filter((c) => !r.permissions.some((n) => n.name === c.name)), ...r.permissions],
+        },
+      }));
+      pushToast('success', `Imported plugin.yml: ${r.commands.length} command(s), ${r.permissions.length} permission(s).${r.warnings.length ? ` ${r.warnings.join(' ')}` : ''}`);
     } catch (e) {
-      pushToast('error', `Import failed: ${(e as Error).message}`);
+      pushToast('error', `plugin.yml import failed: ${(e as Error).message}`);
     }
   };
 
@@ -79,8 +94,10 @@ export function Toolbar() {
       <div className="toolbar-group" role="group" aria-label="Project">
         <button type="button" onClick={newProject}>New</button>
         <button type="button" onClick={loadExample}>Example</button>
-        <button type="button" onClick={importProject}>Open…</button>
-        <button type="button" onClick={exportProject}>Save as…</button>
+        <button type="button" onClick={importProject} title="Open a project.yml or .vex.json (or drop it anywhere)">Open…</button>
+        <button type="button" onClick={() => exportProject('yaml')} title="Download project.yml">Save as…</button>
+        <button type="button" onClick={() => exportProject('json')} title="Download as JSON">JSON</button>
+        <button type="button" onClick={importPluginYmlFile} title="Prefill name, commands and permissions from an existing plugin.yml">Import plugin.yml…</button>
       </div>
 
       <div className="toolbar-spacer" />
@@ -108,4 +125,25 @@ export function Toolbar() {
       </button>
     </header>
   );
+}
+
+/** Shared by the Open… button and drag-and-drop: YAML (project.yml) or JSON. */
+export async function openProjectFile(file: File): Promise<void> {
+  const { replaceProject, pushToast } = useProjectStore.getState();
+  try {
+    const text = await file.text();
+    let project: Project;
+    if (/^\s*[{[]/.test(text)) {
+      const parsed = JSON.parse(text) as Project;
+      if (parsed.schemaVersion !== 1 || !parsed.workspace || !parsed.meta) throw new Error('Not a Vex Studio project file');
+      project = normalizeProject(parsed);
+    } else {
+      project = yamlToProject(text);
+    }
+    replaceProject({ ...project, updatedAt: new Date().toISOString() });
+    pushToast('success', `Opened "${project.meta.name}".`);
+  } catch (e) {
+    const msg = e instanceof ProjectYamlError ? formatProblems(e) : (e as Error).message;
+    pushToast('error', `Could not open ${file.name}: ${msg}`);
+  }
 }

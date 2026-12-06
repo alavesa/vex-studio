@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { BlocklyWorkspace } from './BlocklyWorkspace';
 import { CodePreview } from './CodePreview';
 import { ProblemsPanel } from './ProblemsPanel';
-import { Toolbar } from './Toolbar';
+import { Toolbar, openProjectFile } from './Toolbar';
 import { Toasts } from './Toasts';
 import { ErrorBoundary } from './ErrorBoundary';
 import { useProjectStore } from '../store/projectStore';
@@ -91,6 +91,21 @@ export function App() {
     window.addEventListener('pointermove', move);
     window.addEventListener('pointerup', up);
     return () => { window.removeEventListener('pointermove', move); window.removeEventListener('pointerup', up); };
+  }, []);
+
+  // Drag-and-drop a project.yml / .json anywhere (the GUI designer handles image drops itself).
+  useEffect(() => {
+    const over = (e: DragEvent) => { if (e.dataTransfer?.types.includes('Files')) e.preventDefault(); };
+    const drop = (e: DragEvent) => {
+      const file = e.dataTransfer?.files?.[0];
+      if (!file || !/\.(ya?ml|json)$/i.test(file.name)) return;
+      if ((e.target as HTMLElement | null)?.closest?.('[data-accepts-drop]')) return;
+      e.preventDefault();
+      void openProjectFile(file);
+    };
+    window.addEventListener('dragover', over);
+    window.addEventListener('drop', drop);
+    return () => { window.removeEventListener('dragover', over); window.removeEventListener('drop', drop); };
   }, []);
 
   const problemCount = compiled?.diagnostics.filter((d) => d.severity !== 'info').length ?? 0;
