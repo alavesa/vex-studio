@@ -76,7 +76,7 @@ export const worldSpecs: BlockSpec[] = [
   },
   {
     type: 'vex_particle', kind: 'reporter', category: C, label: 'particle',
-    definition: def('reporter', C, 'particle %1', [{ type: 'field_input', name: 'PARTICLE', text: 'FLAME' }], { output: 'String', tooltip: 'A particle type (picker arrives in Phase 2)' }),
+    definition: def('reporter', C, 'particle %1', [{ type: 'field_mc_id', name: 'PARTICLE', kind: 'particle', value: 'FLAME' }], { output: 'String', tooltip: 'A particle type. Click to search.' }),
     toAst: (ctx) => lit(ctx.field('PARTICLE', 'FLAME')),
     examples: [ex('particle', sh.particle('heart'), ['"heart"'])],
   },

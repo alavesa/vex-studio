@@ -3,6 +3,7 @@ import { CATEGORIES, categoryStyleName } from './categories';
 import { allBlockSpecs, type BlockSpec } from '../compiler/registry';
 import { ensureBlocksRegistered } from './index';
 import type { SerializedBlock } from '../compiler/serialized';
+import { registerFieldMcId } from '../picker/FieldMcId';
 
 /** Blockly built-ins that need a mutation to look right in the palette. */
 const PALETTE_EXTRA_STATE: Record<string, unknown> = {
@@ -16,6 +17,7 @@ let defined = false;
 export function defineCustomBlocks(): void {
   if (defined) return;
   defined = true;
+  registerFieldMcId();
   ensureBlocksRegistered();
   const defs = allBlockSpecs()
     .filter((s) => s.definition)

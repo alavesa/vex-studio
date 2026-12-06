@@ -8,7 +8,7 @@ const C = 'entities' as const;
 export const entitySpecs: BlockSpec[] = [
   {
     type: 'vex_entity_type', kind: 'reporter', category: C, label: 'entity type',
-    definition: def('reporter', C, 'entity type %1', [{ type: 'field_input', name: 'ENTITY', text: 'ZOMBIE' }], { output: 'String', tooltip: 'An entity type (picker arrives in Phase 2)' }),
+    definition: def('reporter', C, 'entity type %1', [{ type: 'field_mc_id', name: 'ENTITY', kind: 'entity', value: 'ZOMBIE' }], { output: 'String', tooltip: 'An entity type. Click to search.' }),
     toAst: (ctx) => lit(normalizeMcId(ctx.field('ENTITY', 'ZOMBIE'))),
     examples: [ex('type', sh.entityType('minecraft:iron_golem'), ['"IRON_GOLEM"'])],
   },

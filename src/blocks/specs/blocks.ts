@@ -8,7 +8,7 @@ const C = 'blocks' as const;
 export const blockSpecs: BlockSpec[] = [
   {
     type: 'vex_material', kind: 'reporter', category: C, label: 'block / item type',
-    definition: def('reporter', C, '%1', [{ type: 'field_input', name: 'MATERIAL', text: 'STONE' }], { output: 'String', tooltip: 'A block or item type, e.g. DIAMOND_SWORD (searchable picker arrives in Phase 2)' }),
+    definition: def('reporter', C, '%1', [{ type: 'field_mc_id', name: 'MATERIAL', kind: 'material', value: 'STONE' }], { output: 'String', tooltip: 'A block or item type. Click to search.' }),
     toAst: (ctx) => lit(normalizeMcId(ctx.field('MATERIAL', 'STONE'))),
     examples: [
       ex('normalizes id', sh.material('minecraft:diamond sword'), ['"DIAMOND_SWORD"']),

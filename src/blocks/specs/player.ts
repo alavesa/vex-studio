@@ -8,13 +8,13 @@ const C = 'player' as const;
 export const playerSpecs: BlockSpec[] = [
   {
     type: 'vex_sound', kind: 'reporter', category: C, label: 'sound',
-    definition: def('reporter', C, 'sound %1', [{ type: 'field_input', name: 'SOUND', text: 'ENTITY_EXPERIENCE_ORB_PICKUP' }], { output: 'String', tooltip: 'A sound name (picker arrives in Phase 2)' }),
+    definition: def('reporter', C, 'sound %1', [{ type: 'field_mc_id', name: 'SOUND', kind: 'sound', value: 'ENTITY_EXPERIENCE_ORB_PICKUP' }], { output: 'String', tooltip: 'A sound. Click to search.' }),
     toAst: (ctx) => lit(normalizeMcId(ctx.field('SOUND', 'ENTITY_EXPERIENCE_ORB_PICKUP'))),
     examples: [ex('sound id', sh.sound('block.note_block.pling'), ['"BLOCK_NOTE_BLOCK_PLING"'])],
   },
   {
     type: 'vex_effect', kind: 'reporter', category: C, label: 'potion effect',
-    definition: def('reporter', C, 'effect %1', [{ type: 'field_input', name: 'EFFECT', text: 'SPEED' }], { output: 'String', tooltip: 'A potion effect type (picker arrives in Phase 2)' }),
+    definition: def('reporter', C, 'effect %1', [{ type: 'field_mc_id', name: 'EFFECT', kind: 'effect', value: 'SPEED' }], { output: 'String', tooltip: 'A potion effect. Click to search.' }),
     toAst: (ctx) => lit(normalizeMcId(ctx.field('EFFECT', 'SPEED'))),
     examples: [ex('effect id', sh.effect('minecraft:jump_boost'), ['"JUMP_BOOST"'])],
   },
