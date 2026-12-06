@@ -1,7 +1,7 @@
 import { useProjectStore } from '../store/projectStore';
 import { editorApi } from './editorApi';
 import { downloadText, pickFile } from './download';
-import { createProject, pluginSafeName, type Project } from '../model/project';
+import { createProject, normalizeProject, pluginSafeName, type Project } from '../model/project';
 import { exampleProject } from '../model/examples';
 
 export function Toolbar() {
@@ -33,7 +33,7 @@ export function Toolbar() {
     try {
       const parsed = JSON.parse(await file.text()) as Project;
       if (parsed.schemaVersion !== 1 || !parsed.workspace || !parsed.meta) throw new Error('Not a Vex Studio project file');
-      replaceProject({ ...parsed, updatedAt: new Date().toISOString() });
+      replaceProject({ ...normalizeProject(parsed), updatedAt: new Date().toISOString() });
       pushToast('success', `Opened "${parsed.meta.name}".`);
     } catch (e) {
       pushToast('error', `Import failed: ${(e as Error).message}`);

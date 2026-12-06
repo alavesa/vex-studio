@@ -8,6 +8,10 @@ import { ErrorBoundary } from './ErrorBoundary';
 import { useProjectStore } from '../store/projectStore';
 import { compileProject } from '../compiler/compile';
 import { loadCurrentProject, loadPrefs, saveProject, savePrefs } from '../store/persistence';
+import { normalizeProject } from '../model/project';
+import { GuiDesigner } from '../gui/GuiDesigner';
+import { ExportPanel } from '../export/ExportPanel';
+import { DeployPanel } from '../deploy/DeployPanel';
 
 function useDebouncedEffect(fn: () => void, deps: unknown[], ms: number) {
   useEffect(() => {
@@ -23,6 +27,7 @@ export function App() {
   const rightTab = useProjectStore((s) => s.rightTab);
   const rightPaneWidth = useProjectStore((s) => s.rightPaneWidth);
   const compiled = useProjectStore((s) => s.compiled);
+  const activeView = useProjectStore((s) => s.activeView);
   const [ready, setReady] = useState(false);
 
   // Startup: prefs + last project from IndexedDB.
@@ -33,7 +38,7 @@ export function App() {
       useProjectStore.getState().setTheme(prefs.theme === 'system' ? (systemDark ? 'dark' : 'light') : prefs.theme);
       useProjectStore.getState().setRightPaneWidth(prefs.rightPaneWidth);
       const saved = await loadCurrentProject();
-      if (saved) useProjectStore.getState().replaceProject(saved);
+      if (saved) useProjectStore.getState().replaceProject(normalizeProject(saved));
       setReady(true);
     })();
   }, []);
@@ -96,7 +101,21 @@ export function App() {
       <ErrorBoundary fallbackTitle="The toolbar crashed">
         <Toolbar />
       </ErrorBoundary>
-      <main className="main">
+      <nav className="view-tabs" role="tablist" aria-label="Editor views">
+        {(['blocks', 'menus', 'export', 'deploy'] as const).map((v) => (
+          <button key={v} role="tab" type="button" aria-selected={activeView === v} className={activeView === v ? 'active' : ''} onClick={() => useProjectStore.getState().setActiveView(v)}>
+            {{ blocks: '⬢ Blocks', menus: '▦ Menus', export: '📦 Export', deploy: '🚀 Deploy' }[v]}
+          </button>
+        ))}
+      </nav>
+      {activeView !== 'blocks' && (
+        <main className="main view-main">
+          <ErrorBoundary fallbackTitle="This panel crashed">
+            {activeView === 'menus' ? <GuiDesigner /> : activeView === 'export' ? <ExportPanel /> : <DeployPanel />}
+          </ErrorBoundary>
+        </main>
+      )}
+      <main className="main" hidden={activeView !== 'blocks'}>
         <section className="workspace-pane" aria-label="Block editor">
           <ErrorBoundary fallbackTitle="The block editor crashed">{ready ? <BlocklyWorkspace /> : <div className="loading">Loading…</div>}</ErrorBoundary>
         </section>

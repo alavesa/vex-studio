@@ -142,3 +142,36 @@ pre.code {
   .right-pane { width: auto !important; height: 40%; }
   .workspace-pane { min-height: 50%; }
 }
+
+/* View tabs (Blocks / Menus / Export / Deploy) */
+.view-tabs { display: flex; gap: 2px; padding: 4px 10px 0; background: var(--panel); border-bottom: 1px solid var(--border); }
+.view-tabs button { padding: 6px 14px; border: 1px solid transparent; border-bottom: none; border-radius: 8px 8px 0 0; background: transparent; cursor: pointer; color: var(--muted); }
+.view-tabs button.active { background: var(--bg); color: var(--text); font-weight: 600; border-color: var(--border); margin-bottom: -1px; }
+.view-tabs button:focus-visible { outline: 2px solid var(--accent); }
+.main[hidden] { display: none; }
+.view-main { overflow: auto; }
+
+/* Shared panel primitives for Export / Deploy / Designer */
+.panel { padding: 16px 20px; max-width: 1100px; width: 100%; }
+.panel h2 { margin: 0 0 8px; font-size: 18px; }
+.panel h3 { margin: 18px 0 6px; font-size: 14px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.field { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+.field label, .field > span { font-size: 12px; color: var(--muted); }
+.field input, .field select, .field textarea {
+  font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--text);
+}
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.btn { padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); cursor: pointer; }
+.btn:hover { background: var(--bg); }
+.btn.primary { background: var(--accent); color: var(--accent-text); border-color: transparent; font-weight: 600; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
+.card { border: 1px solid var(--border); border-radius: 8px; padding: 12px; background: var(--panel); margin-bottom: 12px; }
+.checklist { list-style: none; padding: 0; margin: 0; }
+.checklist li { padding: 4px 0; }
+.checklist li.fail { color: var(--error); }
+.checklist li.ok { color: var(--success); }
+.code-box { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; background: var(--code-bg); border: 1px solid var(--border); border-radius: 6px; padding: 8px; white-space: pre-wrap; word-break: break-all; }
+.muted-small { font-size: 12px; color: var(--muted); }
+table.simple { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.simple th, table.simple td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }

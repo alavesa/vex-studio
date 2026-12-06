@@ -20,6 +20,10 @@ interface ProjectState {
   rightPaneWidth: number;
   toasts: Toast[];
 
+  activeView: 'blocks' | 'menus' | 'export' | 'deploy';
+  setActiveView(view: 'blocks' | 'menus' | 'export' | 'deploy'): void;
+  /** Generic immutable update of the project (used by the GUI designer, export and deploy panels). */
+  updateProject(fn: (p: Project) => Project): void;
   setWorkspace(ws: SerializedWorkspace): void;
   setMeta(meta: Partial<PluginMeta>): void;
   setSettings(settings: Partial<ProjectSettings>): void;
@@ -43,7 +47,10 @@ export const useProjectStore = create<ProjectState>((set) => ({
   rightTab: 'code',
   rightPaneWidth: 460,
   toasts: [],
+  activeView: 'blocks',
 
+  setActiveView: (activeView) => set({ activeView }),
+  updateProject: (fn) => set((s) => ({ project: { ...fn(s.project), updatedAt: new Date().toISOString() } })),
   setWorkspace: (ws) =>
     set((s) => ({ project: { ...s.project, workspace: ws, updatedAt: new Date().toISOString() } })),
   setMeta: (meta) =>

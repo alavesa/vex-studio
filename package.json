@@ -13,7 +13,10 @@
     "typecheck": "tsc -p tsconfig.app.json --noEmit"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
+    "@types/pako": "^2.0.4",
     "@types/prismjs": "^1.26.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -26,10 +29,15 @@
     "@blockly/plugin-workspace-search": "^13.5.0",
     "blockly": "^13.5.0",
     "idb-keyval": "^6.3.0",
+    "js-yaml": "^5.5.1",
+    "jszip": "^3.10.2",
+    "konva": "^10.13.0",
+    "pako": "^3.0.3",
     "prettier": "^3.10.2",
     "prismjs": "^1.30.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-konva": "^19.3.2",
     "zustand": "^5.1.0"
   }
 }
