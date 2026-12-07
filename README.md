@@ -4,6 +4,8 @@ A Scratch-like visual programming environment for Minecraft Java Edition (Paper/
 Drag blocks, design in-game menus, and export a ready-to-install `.jar`. After the first install,
 push every later change to the server with one command, with no re-uploading or restarting.
 
+**Try it now: https://alavesa.github.io/vex-studio/** (nothing to install).
+
 Runs fully in the browser (no backend required), works offline after the first load, and
 autosaves to IndexedDB.
 
